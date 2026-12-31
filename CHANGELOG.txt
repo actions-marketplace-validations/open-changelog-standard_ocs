@@ -1,6 +1,15 @@
 # Changelog
 <!-- OCS:1.0 -->
 
+## 1.0.3 - 2026-12-31
+
+### Documentation
+- Updated installation and publication guidance for the public Python package and tagged GitHub Action.
+- Clarified first-party adoption and the repository as the primary source for OCS.
+
+### Changed
+- Updated Python package project links to identify the public repository as the homepage.
+
 ## 1.0.2 - 2026-12-31
 
 ### Added

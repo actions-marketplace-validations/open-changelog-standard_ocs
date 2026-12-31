@@ -8,7 +8,7 @@ Copy [validate-ocs.yml](examples/ci/validate-ocs.yml) into your project at `.git
 
 ## Generate a review bundle on new releases
 
-Copy [ocs-on-release.yml](starter/ocs-on-release.yml) into `.github/workflows/ocs-on-release.yml`. It targets the reference-tooling release **v1.0.2**; use it after that tag has been published, or replace it with a reviewed commit SHA.
+Copy [ocs-on-release.yml](starter/ocs-on-release.yml) into `.github/workflows/ocs-on-release.yml`. It targets the reference-tooling release **v1.0.2**; that tag is now published. Pin to its reviewed commit SHA for production CI.
 
 Set **Settings > Secrets and variables > Actions > Variables** in your repository:
 
@@ -26,4 +26,4 @@ Commits mode converts an explicitly selected Git range using Conventional Commit
 
 Opt into artifact uploads only if the resulting text may be shared with everyone who can read the repository. Public-repository artifacts are not a private review channel. If upload is disabled, use the local CLI to regenerate the bundle for review. Release events generated using `GITHUB_TOKEN` may not trigger a new workflow; for those pipelines, use the existing post-release adapters.
 
-For an installation without cloning, use the packaged CLI once its PyPI distribution has been published. Until then, build a wheel from this repository or run the local scripts.
+For an installation without cloning, install the published [Python CLI](https://pypi.org/project/ocs-validator/) in your environment: `python -m pip install ocs-validator` (or `pipx install ocs-validator`). A local checkout and wheel build remain alternatives.

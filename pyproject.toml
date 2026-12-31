@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ocs-validator"
-version = "1.0.2"
+version = "1.0.3"
 description = "Offline Open Changelog Standard 1.0 validation and release-note conversion"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,7 +19,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://www.changelogs.org/standard/"
+Homepage = "https://github.com/open-changelog-standard/ocs"
+Specification = "https://www.changelogs.org/standard/"
 Repository = "https://github.com/open-changelog-standard/ocs"
 Issues = "https://github.com/open-changelog-standard/ocs/issues"
 

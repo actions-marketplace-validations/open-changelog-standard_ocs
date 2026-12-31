@@ -4,6 +4,24 @@
   "ecosystem": "specification",
   "releases": [
     {
+      "version": "1.0.3",
+      "date": "2026-12-31",
+      "changes": [
+        {
+          "type": "documentation",
+          "description": "Updated installation and publication guidance for the public Python package and tagged GitHub Action."
+        },
+        {
+          "type": "documentation",
+          "description": "Clarified first-party adoption and the repository as the primary source for OCS."
+        },
+        {
+          "type": "changed",
+          "description": "Updated Python package project links to identify the public repository as the homepage."
+        }
+      ]
+    },
+    {
       "version": "1.0.2",
       "date": "2026-12-31",
       "changes": [
