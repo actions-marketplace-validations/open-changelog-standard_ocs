@@ -1,0 +1,33 @@
+name: Prepare OCS on published release
+on:
+  release:
+    types: [published]
+  # Release events created using GITHUB_TOKEN may not start a new workflow.
+  # Use an inline post-release step in that case, as in release-please/step.yml.
+permissions:
+  contents: read
+jobs:
+  ocs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OCS_PREVIOUS_TAG: ${{ vars.OCS_PREVIOUS_TAG }}
+      OCS_PRODUCT: ${{ vars.OCS_PRODUCT }}
+      OCS_ECOSYSTEM: ${{ vars.OCS_ECOSYSTEM }}
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt
+      - name: Generate review bundle
+        run: |
+          set -eu
+          test -n "$OCS_PREVIOUS_TAG" && test -n "$OCS_PRODUCT" && test -n "$OCS_ECOSYSTEM" && test -n "$RELEASE_TAG"
+          python ocs/release_adapter.py --tool github-event --metadata "$GITHUB_EVENT_PATH" --product "$OCS_PRODUCT" --ecosystem "$OCS_ECOSYSTEM" --from-ref "$OCS_PREVIOUS_TAG" --to-ref "$RELEASE_TAG" --output-dir ocs-review
+      # Keep the review bundle local in the job. Add an approved private
+      # artifact/review step in your existing pipeline; never publish raw commits.

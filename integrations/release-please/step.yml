@@ -1,0 +1,23 @@
+# Insert after your existing Release Please step (id: release).
+# Configure these project-specific values in the existing workflow.
+- name: Prepare OCS for review
+  if: steps.release.outputs.release_created == 'true'
+  shell: bash
+  env:
+    GH_TOKEN: ${{ github.token }}
+    RELEASE_CREATED: ${{ steps.release.outputs.release_created }}
+    RELEASE_VERSION: ${{ steps.release.outputs.version }}
+    RELEASE_SHA: ${{ steps.release.outputs.sha }}
+    RELEASE_TAG: ${{ steps.release.outputs.tag_name }}
+    RELEASE_URL: ${{ steps.release.outputs.html_url }}
+    OCS_PREVIOUS_TAG: ${{ vars.OCS_PREVIOUS_TAG }}
+    OCS_PRODUCT: ${{ vars.OCS_PRODUCT }}
+    OCS_ECOSYSTEM: ${{ vars.OCS_ECOSYSTEM }}
+  run: |
+    set -eu
+    test -n "$OCS_PREVIOUS_TAG" && test -n "$OCS_PRODUCT" && test -n "$OCS_ECOSYSTEM"
+    test -n "$RELEASE_TAG" && test -n "$RELEASE_VERSION"
+    published="$(gh release view --json publishedAt --jq .publishedAt -- "$RELEASE_TAG")"
+    day="$(python -c 'from datetime import datetime,timezone; import sys; print(datetime.fromisoformat(sys.argv[1].replace("Z","+00:00")).astimezone(timezone.utc).date().isoformat())' "$published")"
+    python -c 'import json,os,sys; json.dump(dict(release_created=os.environ["RELEASE_CREATED"],version=os.environ["RELEASE_VERSION"],html_url=os.environ["RELEASE_URL"],tag_name=os.environ["RELEASE_TAG"],sha=os.environ["RELEASE_SHA"]),sys.stdout)' > "$RUNNER_TEMP/ocs-release-please.json"
+    python ocs/release_adapter.py --tool release-please --metadata "$RUNNER_TEMP/ocs-release-please.json" --product "$OCS_PRODUCT" --ecosystem "$OCS_ECOSYSTEM" --date "$day" --from-ref "$OCS_PREVIOUS_TAG" --to-ref "$RELEASE_TAG" --output-dir ocs-review

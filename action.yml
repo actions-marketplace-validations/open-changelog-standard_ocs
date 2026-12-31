@@ -1,0 +1,26 @@
+name: Validate Open Changelog Standard
+description: Validate a local OCS 1.0 JSON, Markdown or TXT document
+inputs:
+  document:
+    description: Path relative to the checked-out repository
+    required: false
+    default: changelog.json
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.13'
+    - name: Validate document
+      shell: bash
+      env:
+        OCS_DOCUMENT: ${{ inputs.document }}
+      run: |
+        set -eu
+        # Resolve the selected file against the workspace, never evaluate it as shell code.
+        python -c 'from pathlib import Path; import os, sys; root=Path(os.environ["GITHUB_WORKSPACE"]).resolve(); p=Path(os.environ["OCS_DOCUMENT"]); target=(root/p).resolve(); sys.exit(0 if not p.is_absolute() and target.is_relative_to(root) and target.is_file() else 1)'
+        venv="$(mktemp -d "${RUNNER_TEMP}/ocs.XXXXXXXX")"
+        trap 'rm -rf -- "$venv"' EXIT
+        python -m venv "$venv"
+        "$venv/bin/python" -m pip install --disable-pip-version-check -r "$GITHUB_ACTION_PATH/requirements.txt"
+        "$venv/bin/python" "$GITHUB_ACTION_PATH/ocs/validate_ocs.py" -- "$GITHUB_WORKSPACE/$OCS_DOCUMENT"

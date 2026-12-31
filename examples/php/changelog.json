@@ -1,0 +1,21 @@
+{
+  "spec_version": "1.0",
+  "product": "example/parcel-client",
+  "ecosystem": "composer",
+  "releases": [
+    {
+      "version": "2.1.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "compatibility",
+          "description": "Added support for PHP 8.5."
+        },
+        {
+          "type": "fixed",
+          "description": "Fixed empty tracking responses."
+        }
+      ]
+    }
+  ]
+}

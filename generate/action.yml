@@ -1,0 +1,55 @@
+name: Generate OCS from Git
+description: Create a local review bundle after a confirmed release
+inputs:
+  product:
+    description: Stable package identifier
+    required: true
+  ecosystem:
+    description: Ecosystem identifier
+    required: true
+  version:
+    description: Actual released version
+    required: true
+  date:
+    description: Actual publication date in YYYY-MM-DD
+    required: true
+  from-ref:
+    description: Previous release tag or exact local commit
+    required: true
+  to-ref:
+    description: Released tag or exact local commit
+    required: true
+  output-dir:
+    description: Fresh directory name in the checked-out project
+    required: false
+    default: ocs-review
+outputs:
+  directory:
+    description: Local review directory (not published)
+    value: ${{ steps.generate.outputs.directory }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with:
+        python-version: '3.13'
+    - id: generate
+      shell: bash
+      env:
+        OCS_PRODUCT: ${{ inputs.product }}
+        OCS_ECOSYSTEM: ${{ inputs.ecosystem }}
+        OCS_VERSION: ${{ inputs.version }}
+        OCS_DATE: ${{ inputs.date }}
+        OCS_FROM: ${{ inputs.from-ref }}
+        OCS_TO: ${{ inputs.to-ref }}
+        OCS_OUT: ${{ inputs.output-dir }}
+      run: |
+        set -eu
+        [[ "$OCS_OUT" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,80}$ ]]
+        base="$(cd "$GITHUB_ACTION_PATH/.." && pwd)"
+        venv="$(mktemp -d "${RUNNER_TEMP}/ocs.XXXXXXXX")"
+        trap 'rm -rf -- "$venv"' EXIT
+        python -m venv "$venv"
+        "$venv/bin/python" -m pip install --disable-pip-version-check -r "$base/requirements.txt"
+        "$venv/bin/python" "$base/ocs/from_commits.py" --repo "$GITHUB_WORKSPACE" --product="$OCS_PRODUCT" --ecosystem="$OCS_ECOSYSTEM" --version="$OCS_VERSION" --date="$OCS_DATE" --from-ref="$OCS_FROM" --to-ref="$OCS_TO" --output-dir="$GITHUB_WORKSPACE/$OCS_OUT"
+        printf 'directory=%s\n' "$OCS_OUT" >> "$GITHUB_OUTPUT"

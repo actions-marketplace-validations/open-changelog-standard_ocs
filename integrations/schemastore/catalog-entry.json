@@ -1,0 +1,6 @@
+{
+  "name": "Open Changelog Standard 1.0",
+  "description": "Open Changelog Standard (OCS) 1.0 structured software release notes",
+  "fileMatch": [],
+  "url": "https://www.changelogs.org/schema/v1.json"
+}

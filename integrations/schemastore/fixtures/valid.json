@@ -1,0 +1,21 @@
+{
+  "spec_version": "1.0",
+  "product": "@example/parcel-client",
+  "ecosystem": "npm",
+  "releases": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "added",
+          "description": "Added paginated parcel queries."
+        },
+        {
+          "type": "fixed",
+          "description": "Fixed duplicate emails."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "spec_version": "1.0",
+  "product": "open-changelog-standard",
+  "ecosystem": "specification",
+  "releases": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-31",
+      "changes": [
+        {
+          "type": "added",
+          "description": "Added local conversion from Conventional Commits and explicit Git ranges."
+        },
+        {
+          "type": "added",
+          "description": "Added adapters for existing release workflows and a reusable generation action."
+        },
+        {
+          "type": "added",
+          "description": "Added optional editorial hints for Changed entries."
+        },
+        {
+          "type": "documentation",
+          "description": "Added editor configuration and SchemaStore submission preparation."
+        }
+      ]
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-31",
+      "changes": [
+        {
+          "type": "added",
+          "description": "Added the standalone OCS source distribution."
+        },
+        {
+          "type": "added",
+          "description": "Added an offline validator for JSON, Markdown and TXT."
+        },
+        {
+          "type": "added",
+          "description": "Added a reusable GitHub Actions integration and cross-ecosystem examples."
+        }
+      ]
+    }
+  ]
+}
