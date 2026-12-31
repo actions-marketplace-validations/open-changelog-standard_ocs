@@ -1,0 +1,7 @@
+include v1.json spec.md CHANGELOG.md CHANGELOG.txt changelog.json requirements.txt
+include ADOPTION.md CONTRIBUTING.md GOVERNANCE.md CONVENTIONAL-COMMITS.md STARTER.md PUBLISHING.md
+recursive-include examples *.md *.txt *.json *.yml
+recursive-include integrations *.md *.json *.yml *.cjs
+recursive-include starter *.yml
+recursive-include tests *.py *.cjs
+global-exclude __pycache__ *.pyc

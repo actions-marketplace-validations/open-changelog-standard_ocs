@@ -9,7 +9,10 @@ import sys
 
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry
-from quality import changed_hint
+if __package__:
+    from .quality import changed_hint
+else:
+    from quality import changed_hint
 
 MAX_BYTES = 512 * 1024
 MAX_RELEASES = 100

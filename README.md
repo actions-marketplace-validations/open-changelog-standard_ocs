@@ -34,6 +34,8 @@ The standard is a young initiative, not an ISO, IETF or broadly adopted industry
 - [JSON Schema, Draft 2020-12](v1.json)
 - [Examples for JavaScript, Python, PHP and APIs](examples/)
 - [Local validator and CI](#validate-locally)
+- [Add OCS to your repository](STARTER.md)
+- [Packaging and publication](PUBLISHING.md)
 - [Adoption and pilot implementations](ADOPTION.md)
 - [Contributing and RFC discussions](CONTRIBUTING.md)
 - [Governance and specification stability](GOVERNANCE.md)
@@ -49,19 +51,30 @@ python -m pip install -r requirements.txt
 python ocs/validate_ocs.py changelog.json CHANGELOG.md CHANGELOG.txt
 ```
 
+The repository now includes a Python package build: `python -m pip install .` installs the CLI from a local checkout. Then run:
+
+```sh
+ocs-validator changelog.json
+ocs-convert CHANGELOG.md --product example --ecosystem npm --output-dir ocs-review
+ocs-from-commits --help
+ocs-release --help
+```
+
+The PyPI package name is planned as `ocs-validator`; registry publication is pending. See [Publishing](PUBLISHING.md). The converter accepts dated OCS or simple Keep a Changelog Markdown, preserves explicit types and requires review. [Starter guide](STARTER.md) includes a release workflow for Markdown and Conventional Commits.
+
 Pass only the files you publish; one or several files are accepted. Once dependencies are installed, the validator works offline. It uses the bundled schema, never an instance-supplied schema URL, and never uploads release data. For JSON it checks schema, duplicate keys, date validity and order, unique versions and fixed/affected version overlap. For Markdown/TXT it checks the OCS marker, heading grammar, categories, release dates, ordering and uniqueness, entry limits and description syntax. It cannot certify language, release completeness, publisher identity, vulnerability claims or ecosystem-specific range ordering. Review those separately.
 
 ## GitHub Actions
 
-The included `action.yml` is a reusable composite action, not a marketplace listing. The repository's own workflow runs conformance tests and the local action. To integrate into another repository after this repository is published, copy the workflow template from [`examples/ci/validate-ocs.yml`](examples/ci/validate-ocs.yml) and replace the placeholder with the actual public repository owner/name and reviewed commit SHA.
+The included `action.yml` is a reusable composite action in this public repository. The repository’s own workflow runs conformance tests and the local action. Copy [`examples/ci/validate-ocs.yml`](examples/ci/validate-ocs.yml) into your project; it has a pinned, tested reference. Marketplace publication is pending.
 
-Alternatively, copy `ocs/validate_ocs.py`, the schema and requirements into your project and run locally in any CI system. Use read-only credentials, pin the action to a reviewed commit, avoid `pull_request_target` for untrusted changes and review dependency pins. No external service credentials are required.
+Alternatively, copy the `ocs/` tooling directory, schema and requirements into your project and run locally in any CI system. Use read-only credentials, pin the action to a reviewed commit, avoid `pull_request_target` for untrusted changes and review dependency pins. No external service credentials are required.
 
 ## Generate from existing release workflows
 
 The [Conventional Commits converter](CONVENTIONAL-COMMITS.md) creates a local review bundle from a selected Git range or JSON commit-message list. The [integration directory](integrations/) contains adapters for semantic-release, Release Please, Changesets, Standard Version and GitHub release events, plus a reusable [generation action](generate/action.yml). All generate or prepare local files only. Confirm actual release dates, follow publisher permissions and review content before public distribution. Existing publishing pipelines remain responsible for releases.
 
-The optional Changed writing hints in the browser and CLI are non-normative. The SchemaStore catalog submission is prepared but not submitted. [Opt-in editor configuration](integrations/vscode/) works independently of any catalog approval.
+The optional Changed writing hints in the browser and CLI are non-normative. The [SchemaStore submission (#7170)](https://github.com/SchemaStore/schemastore/pull/7170) is open; catalog registration is not yet confirmed. [Opt-in editor configuration](integrations/vscode/) works independently of any catalog approval.
 
 ## Relationship to other conventions
 
@@ -69,11 +82,11 @@ Keep a Changelog is an established convention for human-readable release notes; 
 
 ## Governance
 
-Changelogs.org is the founding initiative and current maintainer. Issues, proposals and review are public in this repository once it is published. Changes affecting format compatibility require a new version; editorial clarifications must preserve the OCS 1.0 contract. No claim is made that any external project endorses OCS. See [governance](GOVERNANCE.md) and [contribution guidance](CONTRIBUTING.md). The hosted documentation at https://www.changelogs.org/standard/ is a reference; the local specification and schema are sufficient for implementation.
+Changelogs.org is the founding initiative and current maintainer. Issues, proposals and review are public in this repository. Changes affecting format compatibility require a new version; editorial clarifications must preserve the OCS 1.0 contract. No claim is made that any external project endorses OCS. See [governance](GOVERNANCE.md) and [contribution guidance](CONTRIBUTING.md). The hosted documentation at https://www.changelogs.org/standard/ is a reference; the local specification and schema are sufficient for implementation.
 
 ## Source distribution history
 
-This source distribution uses its own OCS files: [changelog.json](changelog.json), [CHANGELOG.md](CHANGELOG.md) and [CHANGELOG.txt](CHANGELOG.txt). The release identifiers 1.0 and 1.0.1 record source distribution revisions, not versions of the specification. OCS itself remains 1.0. The dates do not claim to be the first publication date of the specification.
+This source distribution uses its own OCS files: [changelog.json](changelog.json), [CHANGELOG.md](CHANGELOG.md) and [CHANGELOG.txt](CHANGELOG.txt). The release identifiers 1.0, 1.0.1 and 1.0.2 record reference-tooling distribution revisions, not versions of the specification. OCS itself remains 1.0. The dates do not claim to be the first publication date of the specification.
 
 ## License
 

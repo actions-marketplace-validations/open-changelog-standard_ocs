@@ -9,8 +9,12 @@ import shutil
 import subprocess
 import sys
 
-import validate_ocs as validator
-from quality import changed_hint
+if __package__:
+    from . import validate_ocs as validator
+    from .quality import changed_hint
+else:
+    import validate_ocs as validator
+    from quality import changed_hint
 
 MAX_COMMITS = 250
 MAX_INPUT = 512 * 1024

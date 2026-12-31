@@ -8,7 +8,7 @@ These independent, locally runnable adapters use the unchanged OCS 1.0 specifica
 - [Release Please](release-please/): post-release workflow step based on actual release outputs.
 - [Changesets](changesets/): select exactly one published package and supply package-specific curated changes.
 - [Standard Version](standard-version/): post-publish adapter after a verified downstream publication.
-- [SchemaStore registration preparation](schemastore/): catalog-entry proposal, tests and PR draft. Not submitted.
-- [VS Code opt-in](vscode/): direct editor support while the SchemaStore submission remains pending.
+- [SchemaStore registration](schemastore/): catalog-entry proposal and tests; [PR #7170](https://github.com/SchemaStore/schemastore/pull/7170) is awaiting acceptance.
+- [VS Code opt-in](vscode/): direct editor support while the SchemaStore submission awaits acceptance.
 
-Workflows and integration fixtures are tested locally; hosted workflow execution and actual external publication must be tested in the owner's GitHub repository. There is no need to change existing release tooling, and no Changelogs.org account, API key or service is required.
+Reference conformance workflow execution has succeeded on GitHub. Hosted integration workflows still need testing in projects that use the relevant release tools. There is no need to change existing release tooling, and no Changelogs.org account, API key or service is required.

@@ -1,5 +1,8 @@
 name: Validate Open Changelog Standard
 description: Validate a local OCS 1.0 JSON, Markdown or TXT document
+branding:
+  icon: check-circle
+  color: green
 inputs:
   document:
     description: Path relative to the checked-out repository

@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import json
+import re
 from pathlib import Path
 import tempfile
 import sys
@@ -34,6 +35,13 @@ class TestOCS(unittest.TestCase):
     def md_fail(self, value):
         with self.assertRaises(ocs.InvalidOCS):
             ocs.validate_markdown(value, self.schema)
+
+    def test_readme_json_examples(self):
+        readme = (ROOT / "README.md").read_text()
+        snippets = re.findall(r"(?ms)^```json\s*\n(.*?)^```", readme)
+        self.assertTrue(snippets)
+        for snippet in snippets:
+            ocs.validate_json(snippet, self.schema)
 
     def test_examples_all_profiles(self):
         files = [p for p in (ROOT / "examples").glob("*/*") if p.name in {"changelog.json", "CHANGELOG.md", "CHANGELOG.txt"}]

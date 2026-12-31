@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Replace this placeholder with the published repository and reviewed commit SHA.
-      - uses: OWNER/open-changelog-standard@COMMIT_SHA
+      # Pin to a reviewed commit; update deliberately for later tooling revisions.
+      - uses: open-changelog-standard/ocs@cf11ab341901b3ca85f5cc09c76768f4b385a90b
         with:
           document: changelog.json

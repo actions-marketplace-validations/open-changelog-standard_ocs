@@ -111,7 +111,7 @@ Keep the newest releases in changelog.json. Before exceeding 100 releases or 512
 
 ## Governance
 
-Propose changes through a public issue in the specification repository once published, or email bot@changelogs.org. Include an example, expected behavior and compatibility impact. Breaking changes require a new major version.
+Propose changes through a [public issue in the specification repository](https://github.com/open-changelog-standard/ocs/issues), or email bot@changelogs.org. Include an example, expected behavior and compatibility impact. Breaking changes require a new major version.
 
 ## Compatibility and adoption
 

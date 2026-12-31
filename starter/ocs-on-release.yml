@@ -1,0 +1,63 @@
+name: Prepare OCS on published release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OCS_PRODUCT: ${{ vars.OCS_PRODUCT }}
+      OCS_ECOSYSTEM: ${{ vars.OCS_ECOSYSTEM }}
+      OCS_SOURCE: ${{ vars.OCS_SOURCE }}
+      OCS_PREVIOUS_TAG: ${{ vars.OCS_PREVIOUS_TAG }}
+      OCS_UPLOAD_REVIEW: ${{ vars.OCS_UPLOAD_REVIEW }}
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+      RELEASE_PUBLISHED_AT: ${{ github.event.release.published_at }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: project
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: open-changelog-standard/ocs
+          ref: v1.0.2
+          path: ocs-tools
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r ocs-tools/requirements.txt
+      - name: Generate local review bundle
+        run: |
+          set -eu
+          test -n "$OCS_PRODUCT" && test -n "$OCS_ECOSYSTEM" && test -n "$RELEASE_TAG"
+          release_date="$(python -c 'from datetime import datetime, timezone; import os; x=datetime.fromisoformat(os.environ["RELEASE_PUBLISHED_AT"].replace("Z","+00:00")); print(x.astimezone(timezone.utc).date().isoformat())')"
+          case "${OCS_SOURCE:-markdown}" in
+            markdown)
+              python ocs-tools/ocs/from_markdown.py project/CHANGELOG.md --product="$OCS_PRODUCT" --ecosystem="$OCS_ECOSYSTEM" --expect-version="$RELEASE_TAG" --expect-date="$release_date" --output-dir=ocs-review
+              ;;
+            commits)
+              test -n "$OCS_PREVIOUS_TAG"
+              python ocs-tools/ocs/release_adapter.py --tool github-event --metadata="$GITHUB_EVENT_PATH" --product="$OCS_PRODUCT" --ecosystem="$OCS_ECOSYSTEM" --repo=project --from-ref="$OCS_PREVIOUS_TAG" --to-ref="$RELEASE_TAG" --output-dir=ocs-review
+              ;;
+            *)
+              echo "OCS_SOURCE must be markdown or commits."; exit 1
+              ;;
+          esac
+          printf 'OCS review bundle validated. No repository files were written or published.\n' >> "$GITHUB_STEP_SUMMARY"
+      # Off by default. Artifacts may be accessible to readers of a public
+      # repository. Enable only if the underlying release notes can be shared.
+      - name: Upload review bundle (opt-in)
+        if: vars.OCS_UPLOAD_REVIEW == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ocs-review
+          path: ocs-review/
+          if-no-files-found: error
+          retention-days: 7

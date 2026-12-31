@@ -4,6 +4,28 @@
   "ecosystem": "specification",
   "releases": [
     {
+      "version": "1.0.2",
+      "date": "2026-12-31",
+      "changes": [
+        {
+          "type": "added",
+          "description": "Added an installable Python package with validation and local conversion commands."
+        },
+        {
+          "type": "added",
+          "description": "Added Markdown conversion with explicit release and date validation."
+        },
+        {
+          "type": "documentation",
+          "description": "Added a release workflow starter and PyPI publication instructions."
+        },
+        {
+          "type": "documentation",
+          "description": "Documented the public repository and submitted SchemaStore catalog proposal."
+        }
+      ]
+    },
+    {
       "version": "1.0.1",
       "date": "2026-12-31",
       "changes": [

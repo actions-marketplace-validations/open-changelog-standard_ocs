@@ -7,8 +7,12 @@ import re
 import subprocess
 from pathlib import Path
 
-import from_commits as converter
-import validate_ocs as validator
+if __package__:
+    from . import from_commits as converter
+    from . import validate_ocs as validator
+else:
+    import from_commits as converter
+    import validate_ocs as validator
 
 
 def publication_date(value):
